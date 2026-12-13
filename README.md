@@ -14,6 +14,12 @@ Grounded in peer-reviewed research (**IEEE 2025**, **IEEE/ICATC 2024**, **arXiv 
 
 ---
 
+## Live Enterprise SaaS Control Tower Preview
+
+![OmniPulse Control Tower — Live Command Overview](docs/screenshots/01_command_overview.png)
+
+---
+
 ## Core Modules & Capabilities
 
 1. **Multi-Echelon Indian FMCG SQL Warehouse (`156,000` Daily Records):**
