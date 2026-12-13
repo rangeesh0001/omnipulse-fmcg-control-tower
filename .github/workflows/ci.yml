@@ -1,0 +1,43 @@
+name: OmniPulse CI — Backend, ML, Prompt A/B Gate & Next.js Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-ml-genai-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python Dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Pytest (156K SQL, PuLP MIP, ML Recall, PSI Drift, Excel Export, API)
+        run: pytest -v tests/test_omnipulse.py
+      - name: Enforce 200-Query GenAI Prompt A/B Zero-Hallucination Gate
+        run: |
+          python -c "
+          from backend.seed_data import seed_database
+          from backend.copilot import copilot_engine
+          seed_database(force=False)
+          ev = copilot_engine.run_200_query_ab_eval()
+          print('Variant B Hallucination %:', ev['variant_b']['hallucination_rate_pct'], '| Gate:', ev['ci_deploy_gate'])
+          assert ev['ci_deploy_gate'] == 'PASS'
+          "
+
+  frontend-nextjs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & Build Next.js Production SaaS
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build
