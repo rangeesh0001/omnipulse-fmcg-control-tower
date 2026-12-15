@@ -20,6 +20,12 @@ Grounded in peer-reviewed research (**IEEE 2025**, **IEEE/ICATC 2024**, **arXiv 
 
 ---
 
+## System Framework & Allocation Flowchart
+
+![OmniPulse Control Tower — Framework & Allocation Flowchart](docs/architecture/omnipulse_framework_flowchart.png)
+
+---
+
 ## Core Modules & Capabilities
 
 1. **Multi-Echelon Indian FMCG SQL Warehouse (`156,000` Daily Records):**
